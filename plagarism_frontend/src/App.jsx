@@ -95,7 +95,7 @@ function App() {
                 <svg className="w-8 h-8 mb-3 text-slate-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
                 <p className="mb-2 text-sm text-slate-200 font-semibold">Click to upload document</p>
                 <p className="text-xs text-slate-300">
-                  {selectedFile ? <span className="text-cyan-400 font-bold">{selectedFile.name} ({(selectedFile.size / 1024).toFixed(2)}KB)</span> : "TXT, PDF, DOCX"}
+                  {selectedFile ? <span className="text-cyan-400 font-bold">{selectedFile.name} ({(selectedFile.size / 1024).toFixed(2)}KB)</span> : "TXT, PDF"}
                 </p>
               </div>
               <input 
