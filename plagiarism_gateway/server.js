@@ -52,7 +52,7 @@ app.post('/api/check', async (req, res) => {
         });
         const providerData = aiResponse.data.winstonai || aiResponse.data;
         const engineResult = {
-            plagarism_score: Math.round(providerData.plagia_score * 100) || 0, 
+            plagiarism_score: Math.round(providerData.plagia_score * 100) || 0, 
             total_matching_sequences: providerData.items ? providerData.items.length : 0 
         };
         ====================================================================== */
@@ -72,14 +72,14 @@ app.post('/api/check', async (req, res) => {
         }
 
         const engineResult = {
-            plagarism_score: Math.round(highestScore), 
+            plagiarism_score: Math.round(highestScore), 
             total_matching_sequences: userWords.size 
         };
         // ===========================================================
 
         const timestamp = new Date().toLocaleString();
         const sqlCommand =`INSERT INTO scans (timestamp, score, matching_sequences) VALUES ($1, $2, $3) RETURNING id`;
-        const dbResult = await pool.query(sqlCommand, [timestamp, engineResult.plagarism_score, engineResult.total_matching_sequences]);
+        const dbResult = await pool.query(sqlCommand, [timestamp, engineResult.plagiarism_score, engineResult.total_matching_sequences]);
         console.log(`3:- Math completed locally , saved to database... Row ID : ${dbResult.rows[0].id}`);
 
         res.json(engineResult);
@@ -128,7 +128,7 @@ app.post('/api/check-file', upload.single('file'), async (req, res) => {
         });
         const providerData = aiResponse.data.winstonai || aiResponse.data;
         const engineResult = {
-            plagarism_score: Math.round(providerData.plagia_score * 100), 
+            plagiarism_score: Math.round(providerData.plagia_score * 100), 
             total_matching_sequences: providerData.items ? providerData.items.length : 0 
         };
         ====================================================================== */
@@ -148,14 +148,14 @@ app.post('/api/check-file', upload.single('file'), async (req, res) => {
         }
 
         const engineResult = {
-            plagarism_score: Math.round(highestScore), 
+            plagiarism_score: Math.round(highestScore), 
             total_matching_sequences: userWords.size 
         };
         // ===========================================================
         
         const timestamp = new Date().toLocaleString();
         const sqlCommand =`INSERT INTO scans (timestamp, score, matching_sequences) VALUES ($1, $2, $3) RETURNING id`;
-        const dbResult = await pool.query(sqlCommand, [timestamp, engineResult.plagarism_score, engineResult.total_matching_sequences]);
+        const dbResult = await pool.query(sqlCommand, [timestamp, engineResult.plagiarism_score, engineResult.total_matching_sequences]);
         console.log(`3:- Math completed locally , saved to database... Row ID : ${dbResult.rows[0].id}`);
 
         res.json(engineResult);

@@ -31,7 +31,7 @@ def generate_ngrams(tokens: list, n: int):
 
 @app.get("/")
 def home():
-    return {"message":"Plagarism Backend is here!"}
+    return {"message":"plagiarism Backend is here!"}
 
 @app.post("/check-text")
 def check_text(data: dict):
@@ -47,18 +47,18 @@ def check_text(data: dict):
     source_ngrams = generate_ngrams(source_tokens, n = 3)
 
     if not user_ngrams:
-        return {"status": "success", "plagarism_score": 0.0, "matches":[]}
+        return {"status": "success", "plagiarism_score": 0.0, "matches":[]}
     
     matching_ngrams = user_ngrams.intersection(source_ngrams)
 
-    plagarism_score = len(matching_ngrams) / len(user_ngrams) * 100
+    plagiarism_score = len(matching_ngrams) / len(user_ngrams) * 100
 
     readable_matches = [" ".join(item) for item in matching_ngrams]
     character_count = len(user_text)
 
     return {
         "status": "success",
-        "plagarism_score": round(plagarism_score, 2),
+        "plagiarism_score": round(plagiarism_score, 2),
         "matches_found": readable_matches,
         "total_user_sequences": len(user_ngrams),
         "total_matching_sequences": len(matching_ngrams),

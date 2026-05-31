@@ -195,8 +195,8 @@ function App() {
               
               <div className="bg-gray-50 p-6 rounded-xl border border-gray-200 text-center shadow-inner relative overflow-hidden">
                 <p className="text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Confidence Score</p>
-                <p className={`text-5xl font-black ${engineResult.plagarism_score > 50 ? 'text-red-600' : 'text-green-600'}`}>
-                  {engineResult.plagarism_score}%
+                <p className={`text-5xl font-black ${engineResult.plagiarism_score > 50 ? 'text-red-600' : 'text-green-600'}`}>
+                  {engineResult.plagiarism_score}%
                 </p>
               </div>
 
