@@ -1,4 +1,4 @@
-import { SignedIn, SignedOut, SignInButton, UserButton, useAuth } from "@clerk/clerk-react";
+import { SignedIn, SignedOut, SignInButton, UserButton, useAuth, useUser} from "@clerk/clerk-react";
 import { useState } from 'react';
 
 function App() {
@@ -6,6 +6,7 @@ function App() {
   const [selectedFile, setSelectedFile] = useState(null);
   const [engineResult, setEngineResult] = useState(null);
   const { isSignedIn } = useAuth();
+  const { user } = useUser();
   const CHAR_LIMIT = isSignedIn ? 1500 : 500;
   const FILE_SIZE_LIMIT = isSignedIn ? 5 * 1024 * 1024 : 1 * 1024 * 1024;
 
@@ -57,10 +58,14 @@ function App() {
       {/* Top Professional Navigation Bar */}
       <header className="w-full border-b border-gray-200 bg-white px-6 py-4 flex justify-between items-center sticky top-0 z-50 shadow-sm">
         <div className="flex items-center space-x-3">
-          <div className="h-3 w-3 rounded-full bg-blue-600 animate-pulse"></div>
-          <h1 className="text-xl font-black tracking-wider uppercase text-slate-800">
-            Plagiarism Detection <span className="text-xs font-normal text-slate-500 lowercase ml-2">v1.1</span>
-          </h1>
+          <div className="flex flex-col">
+            <h1 className="text-xl font-black tracking-wider uppercase text-slate-800 leading-none">
+              Plagiarism Detection
+            </h1>
+            <span className="text-[10px] font-bold text-slate-400 tracking-widest uppercase mt-1">
+              ~SHNOOR INTERNATIONAL
+            </span>
+          </div>
         </div>
         
         {/* Clerk Auth Section */}
@@ -74,7 +79,9 @@ function App() {
           </SignedOut>
           <SignedIn>
             <div className="flex items-center space-x-3 bg-gray-50 pl-3 pr-2 py-1.5 rounded-full border border-gray-200">
-              <span className="text-xs font-semibold text-slate-600">Akshay</span>
+              <span className="text-xs font-semibold text-slate-600">
+                {user?.username ||user?.firstName || 'User'}
+                </span>
               <UserButton appearance={{ elements: { userButtonAvatarBox: "w-8 h-8" } }} />
             </div>
           </SignedIn>
@@ -130,13 +137,13 @@ function App() {
                   <svg className="w-8 h-8 mb-2 text-gray-400 group-hover:text-blue-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
                   <p className="text-sm text-slate-600 font-medium">Drop file here or <span className="text-blue-600">browse</span></p>
                   <p className="text-xs text-gray-500 mt-1">
-                    {selectedFile ? <span className="text-green-600 font-mono font-bold">{selectedFile.name} ({(selectedFile.size / 1024).toFixed(1)} KB)</span> : "Supported formats: TXT, PDF"}
+                    {selectedFile ? <span className="text-green-600 font-mono font-bold">{selectedFile.name} ({(selectedFile.size / 1024).toFixed(1)} KB)</span> : "Supported formats: TXT, PDF, DOCX"}
                   </p>
                 </div>
                 <input 
                   type="file" 
                   className="hidden" 
-                  accept=".txt,.pdf"
+                  accept=".txt,.pdf,.docx"
                   onChange={(e) => {
                     const file = e.target.files[0];
                     if (file) {

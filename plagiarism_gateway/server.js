@@ -5,6 +5,7 @@ const axios = require('axios');
 const { Pool } = require('pg');
 const multer = require('multer');
 const pdf = require('pdf-parse');
+const mammoth = require('mammoth');
 const upload = multer({ storage: multer.memoryStorage() });
 
 const app = express();
@@ -111,6 +112,10 @@ app.post('/api/check-file', upload.single('file'), async (req, res) => {
             const pdfData = await parser.getText();
             extractedText = pdfData.text;
             await parser.destroy();
+        } else if (fileObject.originalname.endsWith('.docx')) {
+            console.log("Opening DOCX...");
+            const docxData = await mammoth.extractRawText({ buffer: fileObject.buffer });
+            extractedText = docxData.value;
         } else {
             console.log("Opening text file...");
             extractedText = fileObject.buffer.toString('utf-8');
